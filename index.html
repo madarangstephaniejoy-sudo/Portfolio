@@ -240,6 +240,16 @@ a.card{text-decoration:none;display:block}
 .wfv.csv{width:min(680px,100%);margin:0 auto;grid-template-columns:1fr;padding:34px;border:1px solid rgba(255,255,255,.12);border-radius:24px;background:rgba(20,26,44,.94)}
 .wfv.csv ul{margin:0;padding-left:20px;color:rgba(255,255,255,.85);line-height:1.6;font-size:15px}
 .wfv.csv ul li,.wfv.csv ol li{margin-bottom:8px}
+.csnav{display:flex;align-items:center;gap:14px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.csnav button{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 8px;border:0;background:none;color:#fff;font:inherit;cursor:pointer;border-radius:99px}
+.csnav button span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);font-size:18px;transition:background .2s,transform .2s}
+.csnav button:hover span,.csnav button:focus-visible span{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.csnav #csn:hover span{transform:translateX(3px)}.csnav #csp:hover span{transform:translateX(-3px)}
+.csnav small{font-size:13.5px;font-weight:700;color:rgba(255,255,255,.85)}
+.csnav #csn{margin-left:auto;text-align:right}
+.csdots{display:flex;gap:6px;margin:0 auto}.csdots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25)}.csdots i.on{background:var(--accent);width:20px;border-radius:4px}
+.cscount{display:none;color:rgba(255,255,255,.7);font-size:13px;font-weight:700}
+@media(max-width:600px){.csnav small{display:none}.csdots{display:none}.cscount{display:block;margin:0 auto}.wfv.csv{padding:24px}}
 .wfv h3{font-size:26px;margin:6px 0 10px}.wfv p{color:rgba(255,255,255,.75);line-height:1.65;margin:0 0 14px}
 .wfv ol{margin:0;padding-left:20px;color:rgba(255,255,255,.85);line-height:1.6;font-size:14.5px}.wfv li{margin-bottom:6px}
 @media(max-width:820px){.wfv{grid-template-columns:1fr}.wfv .wfx{position:static;order:-1}}
@@ -750,7 +760,10 @@ function csFolder(){
  return `<div class="wfone"><div class="fold" tabindex="0" style="${fanVars(n)}" aria-label="Content strategy case study folder. Press Enter to open it."><span class="fback"></span>${docs}<span class="ffront"><b>Lumi&egrave;re Spa</b><i>Content strategy case study</i><small>${n} documents inside &middot; hover or tap to open</small></span></div>
  <div><p class="wfhint">Open the folder and click any document to read it, or pick one here.</p><ol class="wflist">${CS.map((c,i)=>`<li><button type="button" data-cs="${i}"><b>${String(i+1).padStart(2,"0")}</b><span><strong>${esc(c.t)}</strong><small>${esc(c.k)}</small></span></button></li>`).join("")}</ol></div></div>`;
 }
-function openCs(i){const c=CS[i];openModal(`<div class="wfv csv"><div class="wfx"><p class="eyebrow">${esc(c.k)}</p><h3>${esc(c.t)}</h3>${(c.p||[]).map(x=>`<p>${esc(x)}</p>`).join("")}${c.ul?`<ul>${c.ul.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}</div></div>`)}
+function openCs(i){const n=CS.length;i=(i+n)%n;const c=CS[i],pv=CS[(i-1+n)%n],nx=CS[(i+1)%n];openModal(`<div class="wfv csv"><div class="wfx"><p class="eyebrow">${esc(c.k)}</p><h3>${esc(c.t)}</h3>${(c.p||[]).map(x=>`<p>${esc(x)}</p>`).join("")}${c.ul?`<ul>${c.ul.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${c.ol?`<ol>${c.ol.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`:""}</div>
+ <nav class="csnav" aria-label="Case study pages"><button type="button" id="csp" aria-label="Previous: ${esc(pv.t)}"><span aria-hidden="true">&#8592;</span><small>Previous</small></button><span class="csdots" aria-hidden="true">${CS.map((_,k)=>`<i class="${k===i?"on":""}"></i>`).join("")}</span><span class="cscount">${i+1} / ${n}</span><button type="button" id="csn" aria-label="Next: ${esc(nx.t)}"><small>${i===n-1?"Back to start":"Next: "+esc(nx.t)}</small><span aria-hidden="true">&#8594;</span></button></nav></div>`,()=>{
+  $("#csp").onclick=()=>openCs(i-1);$("#csn").onclick=()=>openCs(i+1);
+  postKey=e=>{if(e.key==="ArrowLeft")openCs(i-1);if(e.key==="ArrowRight")openCs(i+1)};addEventListener("keydown",postKey)})}
 document.addEventListener("click",e=>{
  const d=e.target.closest(".fdoc,.wflist button");if(d){if(d.dataset.pj){location.hash="#project-"+d.dataset.pj;return}if(d.dataset.cs!==undefined){openCs(+d.dataset.cs);return}d.dataset.em!==undefined?openEm(+d.dataset.em):openWf(+d.dataset.wf);return}
  const f=e.target.closest(".fold");if(f)setFold(f,!f.classList.contains("open"));
