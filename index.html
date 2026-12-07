@@ -401,6 +401,70 @@ html.cc.cv .cdot,html.cc.cv .cring{opacity:1}
 .reel figcaption p{margin:0 0 10px;color:var(--mute);font-size:14.5px}
 .reel .meta{margin:0}
 @media(prefers-reduced-motion:reduce){.reel .rv9{transition:none}.reel:hover .rv9{transform:none}}
+.bhint{display:flex;justify-content:center;margin:4px 0 -14px;position:relative;z-index:2}
+.bhint span{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:var(--panel);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);box-shadow:var(--shadow)}
+.bhint svg{width:16px;height:16px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bento{display:grid;gap:16px;grid-template-columns:repeat(12,1fr);grid-auto-rows:minmax(170px,auto);padding:30px 16px 16px;border:1px solid var(--line);border-radius:30px;background:color-mix(in srgb,var(--soft) 45%,transparent)}
+.bc{position:relative;display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:24px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;overflow:hidden;min-height:250px;transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+.bc:hover,.bc:focus-visible{transform:translateY(-4px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.bc .bico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);flex:none}
+.bc .bico svg{width:24px;height:24px;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.bc h3{margin:12px 0 0;font-size:22px;line-height:1.15}
+.bc p{margin:0;color:var(--mute);font-size:15px;max-width:34ch}
+.bc .bn{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:color-mix(in srgb,var(--accent2) 68%,var(--ink))}
+.bc .bgo{position:absolute;top:20px;right:20px;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--panel);display:grid;place-items:center;transition:background .25s,color .25s,transform .25s}
+.bc .bgo svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bc:hover .bgo,.bc:focus-visible .bgo{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);transform:rotate(45deg)}
+.bm{position:relative;margin-top:auto;padding-top:16px;flex:1;min-height:150px}
+.bc img,.bc video{display:block}
+.b-fun{grid-column:span 7;grid-row:span 2;min-height:500px}.b-reel{grid-column:span 5;grid-row:span 2;min-height:500px}
+.b-fun .bm,.b-reel .bm{min-height:300px}
+.b-wf,.b-em,.b-po{grid-column:span 4}.b-cs,.b-pf{grid-column:span 6}
+/* funnels: fanned browser shots */
+.bfan{position:absolute;inset:16px 0 0;display:flex;justify-content:center;align-items:flex-end}
+.bfan .sh{position:absolute;bottom:-30px;width:min(62%,340px);aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(calc(var(--o)*34%)) rotate(calc(var(--o)*7deg));transform-origin:50% 120%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bfan .sh img{width:100%;height:100%;object-fit:cover;object-position:top}
+.bfan .sh:nth-child(2){z-index:2}
+.bc:hover .bfan .sh{transform:translateX(calc(var(--o)*44%)) rotate(calc(var(--o)*10deg)) translateY(-8px)}
+/* reels: phones */
+.bph{position:absolute;inset:16px 0 0;display:flex;justify-content:center;align-items:flex-end;gap:0}
+.bph .ph{position:absolute;bottom:-40px;width:min(42%,190px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#0c1a33;border:3px solid var(--panel);box-shadow:var(--shadow);transform:translateX(calc(var(--o)*62%)) rotate(calc(var(--o)*8deg)) scale(calc(1 - var(--a)*.1));transform-origin:50% 110%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bph .ph:nth-child(2){z-index:2}
+.bph .ph img,.bph .ph video{width:100%;height:100%;object-fit:cover}
+.bc:hover .bph .ph{transform:translateX(calc(var(--o)*72%)) rotate(calc(var(--o)*11deg)) scale(calc(1 - var(--a)*.1)) translateY(-8px)}
+/* automation: window */
+.bwin{position:absolute;left:0;right:-40px;bottom:-30px;top:16px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);transition:transform .4s}
+.bwin i{display:block;height:22px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--line) 0 0) 12px 8px/6px 6px no-repeat}
+.bwin i::before{content:"";display:block;width:34px;height:6px;margin:8px 0 0 12px;background:radial-gradient(circle,var(--line) 3px,transparent 3.5px) 0 0/12px 6px repeat-x}
+.bwin img{width:100%;height:calc(100% - 22px);object-fit:cover;object-position:center top}
+.bc:hover .bwin{transform:translateY(-6px)}
+/* emails & profiles: stacked cards */
+.bstk{position:absolute;inset:16px 0 0;display:flex;justify-content:center}
+.bstk .pc{position:absolute;bottom:-34px;width:min(40%,150px);aspect-ratio:3/4;border-radius:12px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);transform:translateX(calc(var(--o)*48%)) rotate(calc(var(--o)*8deg));transform-origin:50% 120%;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.bstk .pc:nth-child(2){z-index:2}
+.bstk .pc img{width:100%;height:100%;object-fit:cover;object-position:top}
+.bc:hover .bstk .pc{transform:translateX(calc(var(--o)*62%)) rotate(calc(var(--o)*12deg)) translateY(-8px)}
+.b-pf .bstk .pc{width:min(26%,150px)}
+/* posts: mosaic */
+.bmos{position:absolute;inset:16px -30px -30px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px;transform:rotate(-6deg);transition:transform .45s}
+.bmos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.bc:hover .bmos{transform:rotate(-3deg) scale(1.04)}
+/* content strategy: doc */
+.bdoc{position:absolute;left:0;right:0;bottom:-24px;top:16px;padding:20px 22px;border-radius:16px;border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);transition:transform .4s}
+.bdoc b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.bdoc strong{display:block;margin:8px 0 14px;font-size:20px;line-height:1.2;max-width:22ch}
+.bdoc .meta{margin:0}
+.bc:hover .bdoc{transform:translateY(-6px)}
+/* category page */
+.wknav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:64px;padding-top:24px;border-top:1px solid var(--line)}
+.wknav a{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);font-weight:700;font-size:17px;padding:10px 4px}
+.wknav a small{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.wknav a:hover{color:var(--accent)}
+.wknav a:last-child{text-align:right}
+.wkpage>.sec:first-of-type{margin-top:34px}
+@media(max-width:1100px){.b-fun,.b-reel{grid-column:span 12;grid-row:span 1;min-height:460px}.b-wf,.b-em,.b-po,.b-cs,.b-pf{grid-column:span 6}}
+@media(max-width:700px){.bento{grid-template-columns:1fr;padding:26px 10px 10px}.bento>.bc{grid-column:1/-1;min-height:330px}.b-fun,.b-reel{min-height:440px}.b-fun .bm,.b-reel .bm{min-height:250px}}
+@media(prefers-reduced-motion:reduce){.bc,.bc *{transition:none!important}}
 </style>
 </head>
 <body>
@@ -931,6 +995,18 @@ new MutationObserver(()=>{
  const m=document.querySelector(".dfmount");if(m&&!m.dataset.on){m.dataset.on="1";designFlow(m,designCfg())}
  const q=document.querySelector(".pjmount");if(q&&!q.dataset.on){q.dataset.on="1";photoStrip(q)}
 }).observe($("#app"),{childList:true});
+const WORK={
+  funnels:{e:"Funnels and landing pages",t:"Funnels & landing pages",s:"Complete GoHighLevel funnel builds: objective, structure, workflow and features for each one.",h:()=>`<div class="sec"><div class="ringmount"></div>
+  <section class="sec"><p class="eyebrow">All projects</p><h2>Objective, structure, workflow and features.</h2><p class="sub" style="margin-top:56px">Every funnel I built glides slowly past. Hover to pause, then click a project to open the full case study.</p>
+  <div class="pjmount"></div></section></div>`},
+  reels:{e:"Short-form video & motion graphics",t:"Reels that stop the scroll.",s:"Animated Reels and TikToks for brands, each built around one goal: launch an offer, show a product in action, or showcase real work. They play as you scroll; tap the speaker for sound.",h:()=>`<section class="sec"><div class="rlmount">${reelGrid()}</div></section>`},
+  automations:{e:"Automation",t:"Automation workflows.",s:"GoHighLevel workflows I built to capture and nurture leads, text back missed calls, confirm bookings, recover no-shows and win reviews. Open the folder to see every workflow.",h:()=>`<section class="sec">${wfFolder()}</section>`},
+  emails:{e:"Email marketing",t:"Email templates.",s:"Responsive, personalised emails I designed and built in GoHighLevel: welcome, newsletter, promotions, quote follow-up and appointment reminders. Open the folder to see each one in full.",h:()=>`<section class="sec">${emFolder()}</section>`},
+  designs:{e:"Social media & design",t:"Posts and designs.",s:"Social media posts, flyers and brand graphics I've designed. Click the centre design to view it full size.",h:()=>`<section class="sec"><div class="dfmount"></div></section>`},
+  strategy:{e:"Content strategy",t:"A month of social media for a wellness spa.",s:"A one-month content plan for Lumi\u00e8re Aesthetic & Wellness Spa: strategy, a 16-post calendar, captions and designs. Concept project with a fictional brand and placeholder imagery. Open the folder to read each part.",h:()=>`<section class="sec">
+  <div class="meta"><span class="chip">Social media strategy</span><span class="chip">Content calendar</span><span class="chip">Copywriting</span><span class="chip">Notion</span><span class="chip">Canva</span><span class="chip">Concept project</span></div>${csFolder()}<div class="btns" style="margin-top:22px"><a class="btn" href="https://funky-brush-75c.notion.site/42bc3b5c13c58174991ccd092aa2a8c6?v=42bc3b5c13c581df8e46000ce436d6ac" target="_blank" rel="noopener">View the Notion content calendar &#8599;</a></div></section>`},
+  profiles:{e:"Branding & documents",t:"Professional profiles.",s:"Company and professional profile designs for consultants, coaches and healthcare brands. Flip through the stack, then open any profile full size.",h:()=>`<section class="sec"><div class="pfmount"></div></section>`}
+};
 const V={
  home(){
   const j=C.journey.map((n,i)=>`<span class="jn" style="--i:${i}">${esc(n)}</span>${i<C.journey.length-1?`<span class="jl" style="--i:${i}"></span>`:""}`).join("");
@@ -948,21 +1024,29 @@ const V={
   ${whyBlock()}${ctaBlock()}`},
  services(){return `<p class="eyebrow">Services</p><h1>What I can build for you.</h1><p class="sub">Four service areas. Choose one, or combine them so your marketing, communication and operations all work together.</p>${svcCards()}${ctaBlock()}`},
  projects(){
-  const P=C.projects;
-  return `<p class="eyebrow">My work</p><h1>Funnels and automations you can open.</h1><p class="sub">Spin through every page I built, then click any card to open the full case study.</p>
-  <div class="ringmount"></div>
-  <section class="sec"><p class="eyebrow">All projects</p><h2>Objective, structure, workflow and features.</h2><p class="sub">Every funnel I built glides slowly past. Hover to pause, then click a project to open the full case study.</p>
-  <div class="pjmount"></div></section>
-  <section class="sec"><p class="eyebrow">Automation</p><h2>Automation workflows.</h2><p class="sub">GoHighLevel workflows I built to capture and nurture leads, text back missed calls, confirm bookings, recover no-shows and win reviews. Open the folder to see every workflow.</p>${wfFolder()}</section>
-  <section class="sec"><p class="eyebrow">Email marketing</p><h2>Email templates.</h2><p class="sub">Responsive, personalised emails I designed and built in GoHighLevel: welcome, newsletter, promotions, quote follow-up and appointment reminders. Open the folder to see each one in full.</p>${emFolder()}</section>
-  <section class="sec"><p class="eyebrow">Social media &amp; design</p><h2>Posts and designs.</h2><p class="sub">Social media posts, flyers and brand graphics I've designed. Click the centre design to view it full size.</p><div class="dfmount"></div></section>
-  <section class="sec"><p class="eyebrow">Short-form video &amp; motion graphics</p><h2>Reels that stop the scroll.</h2><p class="sub">Animated Reels and TikToks for brands, each built around one goal: launch an offer, show a product in action, or showcase real work. They play as you scroll; tap the speaker for sound.</p><div class="rlmount">${reelGrid()}</div></section>
-  <section class="sec"><p class="eyebrow">Content strategy</p><h2>A month of social media for a wellness spa.</h2><p class="sub">A one-month content plan for Lumi&egrave;re Aesthetic &amp; Wellness Spa: strategy, a 16-post calendar, captions and designs. Concept project with a fictional brand and placeholder imagery. Open the folder to read each part.</p>
-  <div class="meta"><span class="chip">Social media strategy</span><span class="chip">Content calendar</span><span class="chip">Copywriting</span><span class="chip">Notion</span><span class="chip">Canva</span><span class="chip">Concept project</span></div>${csFolder()}<div class="btns" style="margin-top:22px"><a class="btn" href="https://funky-brush-75c.notion.site/42bc3b5c13c58174991ccd092aa2a8c6?v=42bc3b5c13c581df8e46000ce436d6ac" target="_blank" rel="noopener">View the Notion content calendar &#8599;</a></div></section>
-  <section class="sec"><p class="eyebrow">Branding &amp; documents</p><h2>Professional profiles.</h2><p class="sub">Company and professional profile designs for consultants, coaches and healthcare brands. Flip through the stack, then open any profile full size.</p><div class="pfmount"></div></section>${ctaBlock()}`},
+  const P=C.projects,arw='<span class="bgo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></svg></span>',
+   sv=d=>`<span class="bico" aria-hidden="true"><svg viewBox="0 0 24 24">${d}</svg></span>`,
+   fan=(arr,cls,inner)=>arr.map((x,i)=>`<span class="${cls}" style="--o:${i-1};--a:${Math.abs(i-1)}">${inner(x)}</span>`).join(""),
+   pick=(arr,ix)=>ix.map(i=>arr[Math.min(i,arr.length-1)]);
+  const card=(k,cls,n,d,icon,media)=>{const w=WORK[k];return `<a class="bc ${cls}" href="#work-${k}">${arw}${sv(icon)}<h3>${esc(w.e)}</h3><p>${esc(d)}</p><span class="bn">${n}</span><div class="bm" aria-hidden="true">${media}</div></a>`};
+  return `<p class="eyebrow">My work</p><h1>Projects you can open.</h1><p class="sub">Funnels, automations, emails, video and design, grouped so you can go straight to what you need. Pick a card to see the full work.</p>
+  <div class="bhint"><span><svg viewBox="0 0 24 24"><path d="m9 9 5 12 1.8-5.2L21 14Z"/><path d="M7.2 2.2 8 5.1M5.1 8 2.2 7.2M14 4.1 12 6.2M6.2 12l-2.1 2"/></svg>Click a card to open it</span></div>
+  <div class="bento">
+   ${card("funnels","b-fun",`${P.length} funnel builds`,"Complete GoHighLevel funnels and landing pages, each with its own case study.",'<path d="M3 4h18l-7 8v6l-4 2v-8z"/>',`<div class="bfan">${fan(pick(P,[1,0,2]),"sh",p=>`<img src="${src(p.id,0)}" alt="" loading="lazy">`)}</div>`)}
+   ${card("reels","b-reel",`${REELS.length} Reels`,"Animated Reels and TikToks that launch offers and show products in action.",'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="m10.5 9.5 4 2.5-4 2.5z"/>',`<div class="bph">${fan(pick(REELS,[1,0,2]),"ph",(r)=>r===REELS[0]?`<video class="bvid" src="videos/${r.f}.mp4" poster="videos/${r.f}.jpg" muted loop playsinline preload="none"></video>`:`<img src="videos/${r.f}.jpg" alt="" loading="lazy">`)}</div>`)}
+   ${card("automations","b-wf",`${WF.length} workflows`,"Real GoHighLevel workflows for leads, bookings, no-shows and reviews.",'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.5 6H15a3 3 0 0 1 3 3v6.5M6 8.5V15a3 3 0 0 0 3 3h6.5"/>',`<div class="bwin"><i></i><img src="workflows/${WF[0].f}-sm.jpg" alt="" loading="lazy"></div>`)}
+   ${card("emails","b-em",`${EM.length} email templates`,"Welcome, promo, follow-up and reminder emails.",'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',`<div class="bstk">${fan(pick(EM,[1,0,4]),"pc",m=>`<img src="emails/${m.f}-sm.jpg" alt="" loading="lazy">`)}</div>`)}
+   ${card("designs","b-po",`${POSTS.length} designs`,"Social posts, flyers and brand graphics.",'<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>',`<div class="bmos">${POSTS.slice(0,6).map(x=>`<img src="posts/${x.f}-sm.jpg" alt="" loading="lazy">`).join("")}</div>`)}
+   ${card("strategy","b-cs",`Case study · ${CS.length} parts`,"A full month of social content for a wellness spa, planned in Notion.",'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4M7 13h4M7 17h7"/>',`<div class="bdoc"><b>Lumi&egrave;re Spa &middot; Content plan</b><strong>16 posts, 7 pillars, one January story.</strong><div class="meta"><span class="chip">Strategy</span><span class="chip">Calendar</span><span class="chip">Captions</span><span class="chip">Notion</span></div></div>`)}
+   ${card("profiles","b-pf",`${PROFILES.length} profiles`,"Company and professional profiles for coaches, consultants and clinics.",'<path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/>',`<div class="bstk">${fan(pick(PROFILES,[1,0,2]),"pc",x=>`<img src="profiles/${x.f}-sm.jpg" alt="" loading="lazy">`)}</div>`)}
+  </div>${ctaBlock()}`},
+ work(k){
+  const ks=Object.keys(WORK),i=ks.indexOf(k),w=WORK[k],pv=ks[(i-1+ks.length)%ks.length],nx=ks[(i+1)%ks.length];
+  return `<div class="wkpage"><a class="backl" href="#projects">&#8592; All projects</a><p class="eyebrow">${esc(w.e)}</p><h1>${esc(w.t)}</h1><p class="sub">${esc(w.s)}</p>${w.h()}
+  <nav class="wknav" aria-label="Project categories"><a href="#work-${pv}"><small>&#8592; Previous</small>${esc(WORK[pv].e)}</a><a href="#work-${nx}"><small>Next &#8594;</small>${esc(WORK[nx].e)}</a></nav></div>${ctaBlock()}`},
  project(id){
   const P=C.projects,i=P.findIndex(p=>p.id===id),p=P[i],nx=P[(i+1)%P.length];
-  return `<a class="backl" href="#projects">Back to projects</a>
+  return `<a class="backl" href="#work-funnels">&#8592; Back to funnels</a>
   <p class="eyebrow">${esc(p.client)}</p><h1>${esc(p.name)}</h1>
   <p class="lead" style="margin-bottom:14px">${esc(p.overview)}</p>
   <div class="meta">${p.tags.map(t=>`<span class="chip">${esc(t)}</span>`).join("")}<span class="chip">Sample build</span></div>
@@ -1024,16 +1108,18 @@ async function heroIntro(){
 function route(){
  const h=(location.hash||"#home").slice(1);let page,arg;
  if(h.startsWith("project-")&&C.projects.some(p=>"project-"+p.id===h)){page="project";arg=h.slice(8)}
- else{page=V[h]&&h!=="project"?h:"home"}
+ else if(h.startsWith("work-")&&WORK[h.slice(5)]){page="work";arg=h.slice(5)}
+ else{page=V[h]&&h!=="project"&&h!=="work"?h:"home"}
  closeModal();clearInterval(cfTimer);cfCleanup&&cfCleanup();cfCleanup=null;ringCleanup&&ringCleanup();ringCleanup=null;heroCleanup&&heroCleanup();heroCleanup=null;netCleanup&&netCleanup();netCleanup=null;
  $("#app").innerHTML=`<div class="page ${page}">${V[page](arg)}</div>`;
- const cur=page==="project"?"projects":page;
+ const cur=page==="project"||page==="work"?"projects":page;
  document.querySelectorAll("#nav a").forEach(a=>a.dataset.k===cur?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
  scrollTo(0,0);
  document.querySelectorAll("[data-svc]").forEach(a=>a.addEventListener("click",()=>{pendingSvc=a.dataset.svc}));
  document.querySelectorAll('a[href="#contact"]:not([data-svc])').forEach(a=>a.addEventListener("click",()=>{pendingSvc=""}));
  const cm=document.querySelector(".cfmount");if(cm)coverflow(cm);
  const rm=document.querySelector(".ringmount");if(rm)funnelRing(rm);
+ if(page==="projects"&&!reduce&&"IntersectionObserver"in window){document.querySelectorAll(".bvid").forEach(v=>{const io=new IntersectionObserver(e=>{e[0].isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.3});io.observe(v)})}
  if(page==="home"){heroIntro();const hn=document.querySelector(".hnet");if(hn)heroNet(hn)}
  if(page==="project"){
   const p=C.projects.find(x=>x.id===arg),main=$("#main"),cap=$("#cap");let cur=0;
