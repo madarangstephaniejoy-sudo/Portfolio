@@ -387,6 +387,20 @@ html.cc.cv .cdot,html.cc.cv .cring{opacity:1}
 /* Digital Cobalt palette accents */
 .btn:not(.ghost):hover{box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 35%,transparent),0 0 0 3px color-mix(in srgb,var(--accent2) 45%,transparent)}
 ::selection{background:var(--accent2);color:#142B50}
+.reels{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:6px}
+.reel{margin:0}
+.reel .rv9{position:relative;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#0c1a33;border:1px solid var(--line);box-shadow:var(--shadow);transition:transform .3s,box-shadow .3s}
+.reel:hover .rv9{transform:translateY(-4px)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;cursor:pointer}
+.reel .snd{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:rgba(12,26,51,.55);backdrop-filter:blur(6px);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.reel .snd:hover,.reel .snd:focus-visible{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.reel .snd svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.reel .pp{position:absolute;left:12px;bottom:12px;padding:4px 11px;border-radius:99px;background:rgba(12,26,51,.55);backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em}
+.reel figcaption{padding:14px 4px 0}
+.reel figcaption h3{margin:0 0 4px;font-size:17px}
+.reel figcaption p{margin:0 0 10px;color:var(--mute);font-size:14.5px}
+.reel .meta{margin:0}
+@media(prefers-reduced-motion:reduce){.reel .rv9{transition:none}.reel:hover .rv9{transform:none}}
 </style>
 </head>
 <body>
@@ -425,14 +439,14 @@ const C={
  linkedin:"https://www.linkedin.com/in/stephanie-madarang",
  hero:{
   headline:["Helping","businesses","build","better","digital","experiences."],
-  skills:["Funnels","Automation","Email Marketing","Content Creation"],
+  skills:["Funnels","Automation","Email Marketing","Content Creation","Short-form Video"],
   text:"I help businesses strengthen their online presence, connect with their audience, and simplify their operations through digital marketing, creative content, and automation."
  },
  journey:["Content","Landing page","Lead captured","Email sequence","Booked call","Follow-up"],
  about:[
   "I am a Digital Marketing & Automation Specialist who helps businesses strengthen their online presence, connect with their audience, and simplify how they operate.",
   "I build conversion-focused funnels and automated workflows that help businesses capture leads, manage inquiries, follow up with prospects, and streamline their day-to-day processes.",
-  "Alongside funnels and automation, I create email campaigns, social media content, and professional digital materials, so a business can look consistent and communicate clearly with its customers.",
+  "Alongside funnels and automation, I create email campaigns, social media content, short-form videos and motion graphics, and professional digital materials, so a business can look consistent and communicate clearly with its customers.",
   "My goal is to help business owners spend less time managing repetitive tasks and more time focusing on growing their businesses. I value clear communication, attention to detail, reliability, and creating solutions that address each business's needs."
  ],
  tools:["Canva","GoHighLevel (GHL)","Microsoft Office","Google Workspace","Notion","Slack","Zoom","Calendly","ChatGPT","Claude","Gemini","Grok"],
@@ -440,7 +454,7 @@ toolDomains:{"Canva":"canva.com","GoHighLevel (GHL)":"gohighlevel.com","Microsof
  services:[
   {id:"Funnels & Business Automation",s:"GoHighLevel funnels, workflows, CRM setup and appointment booking.",d:"Systems that capture leads and follow up with them automatically.",items:["GoHighLevel funnel building","Landing page creation","Workflow automation","CRM and pipeline setup","Lead capture and nurturing","Appointment booking automation"]},
   {id:"Email Marketing",s:"Campaigns, newsletters and automated email sequences.",d:"Emails that keep your audience informed and coming back.",items:["Email campaign creation","Newsletter design","Automated email sequences","Welcome and onboarding emails","Promotional email content","Email template design"]},
-  {id:"Social Media & Content Creation",s:"Posts, graphics, carousels and content calendars.",d:"Consistent, on-brand content for your social channels.",items:["Social media post creation","Instagram and Facebook graphics","Carousel design","Caption writing","Content calendar creation","Branded social media materials"]},
+  {id:"Social Media & Content Creation",s:"Posts, graphics, carousels, short-form video and content calendars.",d:"Consistent, on-brand content for your social channels.",items:["Social media post creation","Instagram and Facebook graphics","Carousel design","Short-form video and motion graphics (Reels, TikTok)","Caption writing","Content calendar creation","Branded social media materials"]},
   {id:"Digital Design & Professional Branding",s:"LinkedIn profiles, eBooks, lead magnets and business materials.",d:"Polished materials that make your business look professional.",items:["LinkedIn profile optimization","LinkedIn headline and About section writing","eBook design and formatting","Lead magnet design","PDF and digital document formatting","Presentation and business material design"]}
  ],
  why:[
@@ -824,6 +838,23 @@ function profStack(el){
  deck.addEventListener("pointerup",e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){swiped=true;dx<0?back():fwd()}});
  lay();
 }
+const REELS=[
+ {f:"fitform-studio",t:"FitForm Studio",k:"New Year gym promo",len:"16s",d:"Kinetic type knocks down the usual excuses, then lands on one clear message: show up. Made to stop the scroll and turn January motivation into sign-ups.",tags:["Kinetic typography","Brand reveal","9:16 Reel"]},
+ {f:"wtr-water",t:"WTR",k:"App launch promo",len:"22s",d:"An animated map and app walkthrough that shows the product in use, then drives viewers to the website with a clear call to action.",tags:["UI animation","Map motion","9:16 Reel"]},
+ {f:"island-woodcrafts",t:"Island Woodcrafts",k:"Custom cabinetry showcase",len:"23s",d:"A room-by-room showcase of real work, with short benefit-led headlines, that builds trust in the brand's craftsmanship and ends on a booking prompt.",tags:["Photo motion","Brand story","9:16 Reel"]}
+];
+const icSnd=on=>on?'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>':'<svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
+const reelGrid=()=>`<div class="reels">${REELS.map(r=>`<figure class="reel"><div class="rv9"><video src="videos/${r.f}.mp4" poster="videos/${r.f}.jpg" muted loop playsinline preload="none" aria-label="${esc(r.t)}: ${esc(r.k)} video"></video><span class="pp">${esc(r.len)}</span><button type="button" class="snd" aria-label="Turn sound on for ${esc(r.t)}" aria-pressed="false">${icSnd(false)}</button></div><figcaption><h3>${esc(r.t)}</h3><p><b>${esc(r.k)}.</b> ${esc(r.d)}</p><div class="meta">${r.tags.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div></figcaption></figure>`).join("")}</div>`;
+function reelPlayer(m){
+ const rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const vs=[...m.querySelectorAll("video")];
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!rm&&!v.dataset.paused){v.play().catch(()=>{})}else if(!e.isIntersecting){v.pause()}}),{threshold:.45});
+ vs.forEach(v=>{io.observe(v);v.addEventListener("click",()=>{if(v.paused){v.dataset.paused="";v.play().catch(()=>{})}else{v.dataset.paused="1";v.pause()}})});
+ m.querySelectorAll(".snd").forEach(b=>b.addEventListener("click",()=>{const v=b.parentNode.querySelector("video"),on=v.muted;
+  vs.forEach(o=>{o.muted=true;const ob=o.parentNode.querySelector(".snd");ob.innerHTML=icSnd(false);ob.setAttribute("aria-pressed","false");ob.setAttribute("aria-label",ob.getAttribute("aria-label").replace("off","on"))});
+  if(on){v.muted=false;delete v.dataset.paused;v.play().catch(()=>{});b.innerHTML=icSnd(true);b.setAttribute("aria-pressed","true");b.setAttribute("aria-label",b.getAttribute("aria-label").replace("on for","off for"))}}));
+}
+new MutationObserver(()=>{const m=document.querySelector(".rlmount");if(m&&!m.dataset.on){m.dataset.on="1";reelPlayer(m)}}).observe($("#app"),{childList:true});
 new MutationObserver(()=>{const m=document.querySelector(".pfmount");if(m&&!m.dataset.on){m.dataset.on="1";profStack(m)}}).observe($("#app"),{childList:true});
 
 /* designs coverflow: centre faces forward, side covers turn ~58deg toward it */
@@ -925,6 +956,7 @@ const V={
   <section class="sec"><p class="eyebrow">Automation</p><h2>Automation workflows.</h2><p class="sub">GoHighLevel workflows I built to capture and nurture leads, text back missed calls, confirm bookings, recover no-shows and win reviews. Open the folder to see every workflow.</p>${wfFolder()}</section>
   <section class="sec"><p class="eyebrow">Email marketing</p><h2>Email templates.</h2><p class="sub">Responsive, personalised emails I designed and built in GoHighLevel: welcome, newsletter, promotions, quote follow-up and appointment reminders. Open the folder to see each one in full.</p>${emFolder()}</section>
   <section class="sec"><p class="eyebrow">Social media &amp; design</p><h2>Posts and designs.</h2><p class="sub">Social media posts, flyers and brand graphics I've designed. Click the centre design to view it full size.</p><div class="dfmount"></div></section>
+  <section class="sec"><p class="eyebrow">Short-form video &amp; motion graphics</p><h2>Reels that stop the scroll.</h2><p class="sub">Animated Reels and TikToks for brands, each built around one goal: launch an offer, show a product in action, or showcase real work. They play as you scroll; tap the speaker for sound.</p><div class="rlmount">${reelGrid()}</div></section>
   <section class="sec"><p class="eyebrow">Content strategy</p><h2>A month of social media for a wellness spa.</h2><p class="sub">A one-month content plan for Lumi&egrave;re Aesthetic &amp; Wellness Spa: strategy, a 16-post calendar, captions and designs. Concept project with a fictional brand and placeholder imagery. Open the folder to read each part.</p>
   <div class="meta"><span class="chip">Social media strategy</span><span class="chip">Content calendar</span><span class="chip">Copywriting</span><span class="chip">Notion</span><span class="chip">Canva</span><span class="chip">Concept project</span></div>${csFolder()}<div class="btns" style="margin-top:22px"><a class="btn" href="https://funky-brush-75c.notion.site/42bc3b5c13c58174991ccd092aa2a8c6?v=42bc3b5c13c581df8e46000ce436d6ac" target="_blank" rel="noopener">View the Notion content calendar &#8599;</a></div></section>
   <section class="sec"><p class="eyebrow">Branding &amp; documents</p><h2>Professional profiles.</h2><p class="sub">Company and professional profile designs for consultants, coaches and healthcare brands. Flip through the stack, then open any profile full size.</p><div class="pfmount"></div></section>${ctaBlock()}`},
