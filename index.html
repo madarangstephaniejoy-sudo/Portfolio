@@ -401,6 +401,9 @@ html.cc.cv .cdot,html.cc.cv .cring{opacity:1}
 .reel figcaption p{margin:0 0 10px;color:var(--mute);font-size:14.5px}
 .reel .meta{margin:0}
 .rwh{margin:46px 0 16px;font-size:22px}
+.reels:not(.wide){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:760px){.reels:not(.wide){grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}}
+@media(max-width:440px){.reels:not(.wide){grid-template-columns:1fr}}
 .reels.wide{grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
 .reels.wide .rv9{aspect-ratio:16/9;border-radius:20px}
 @media(prefers-reduced-motion:reduce){.reel .rv9{transition:none}.reel:hover .rv9{transform:none}}
@@ -911,6 +914,7 @@ const REELS=[
  {f:"pixel-agency",t:"PIXEL",k:"Agency brand promo",len:"23s",d:"A punchy, pixel-styled promo that walks through what the agency does (build, content, ads, results) and closes on a clear \u201cDM us GROW\u201d call to action.",tags:["Motion graphics","Brand system","9:16 Reel"]},
  {f:"island-woodcrafts",t:"Island Woodcrafts",k:"Custom cabinetry showcase",len:"23s",d:"A room-by-room showcase of real work, with short benefit-led headlines, that builds trust in the brand's craftsmanship and ends on a booking prompt.",tags:["Photo motion","Brand story","9:16 Reel"]},
  {f:"haven-realty",t:"Haven Realty",k:"Luxury real estate reel",len:"44s",d:"Opens on the buyer's frustration, then reveals the brand with cinematic property shots, featured listings, client stories and a phone walkthrough, closing on a \u201cFind your property\u201d call to action.",tags:["Cinematic motion","Listing showcase","9:16 Reel"]},
+ {f:"sam-trabulsi",t:"Dr. Sam Trabulsi",k:"Personal brand coach reel",len:"31s",d:"Names the expert's real problem (great work, invisible brand), introduces Sam, walks through his three-step method, and lands on \u201cfrom expert to authority\u201d before a book-a-call prompt.",tags:["Kinetic typography","Personal brand","9:16 Reel"]},
  {f:"dermacare-skin-clinic",w:1,t:"DermaCare Skin Clinic",k:"Clinic brand promo",len:"44s",d:"A calm, editorial promo that moves from the skincare question to the clinic's specialties, three-stage treatment journey and patient reviews, ending on a booking button for a private consultation.",tags:["Editorial motion","UI animation","16:9 Promo"]},
  {f:"kai-moves",w:1,t:"Kai Moves",k:"Fitness channel intro",len:"21s",d:"A bold, high-energy channel intro: relatable gym jokes, a logo reveal, the three content pillars, and a subscribe animation for \u201cnew videos every Monday.\u201d",tags:["Kinetic typography","Logo reveal","16:9 Intro"]}
 ];
